@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AcreScout — Land Development Website
 
 A premium dark-luxury React website concept for AcreScout, Nashik, Maharashtra.
@@ -45,3 +46,7 @@ npm run preview
 - `src/App.jsx` — page sections and interactions.
 - `src/styles.css` — visual system and responsive styling.
 - `src/data.js` — editable service, project and leadership content.
+=======
+# ACREScout
+ACREScout is a land developers stand alone website 
+>>>>>>> origin/main
