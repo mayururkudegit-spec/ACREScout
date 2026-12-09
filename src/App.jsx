@@ -159,7 +159,7 @@ function About() {
     </div>
     <div className="leadership">
       <div className="leadership-intro"><span className="eyebrow orange-text">THE PEOPLE BEHIND THE VISION</span><h3>Leadership with<br/><em>local perspective.</em></h3><p>Meet the people shaping the AcreScout journey. Founder profiles and designations can be updated as the company structure is finalised.</p></div>
-      <div className="leader-cards">{leaders.map((leader, i) => <Reveal key={leader.name} delay={i * .08}><div className="leader-card"><div className="leader-avatar"><img src={leader.image} alt={`Representative portrait placeholder for ${leader.name}`} loading="lazy" decoding="async"/></div><div className="leader-info"><h4>{leader.name}</h4><p>{leader.role}</p><div className="leader-details"><p><strong>Education:</strong> {leader.education}</p></div></div><span className="leader-index">0{i + 1}</span></div></Reveal>)}</div>
+      <div className="leader-cards">{leaders.map((leader, i) => <Reveal key={leader.name} delay={i * .08}><div className="leader-card"><div className="leader-avatar"><img src={leader.image} alt={`Representative portrait placeholder for ${leader.name}`} loading="lazy" decoding="async"/></div><div className="leader-info"><h4>{leader.name}</h4><p>{leader.role}</p><div className="leader-details"><p>{leader.education}</p></div></div><span className="leader-index">0{i + 1}</span></div></Reveal>)}</div>
     </div>
   </section>;
 }
