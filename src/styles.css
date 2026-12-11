@@ -6,11 +6,15 @@
     background: #111214;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
+    color-scheme: dark;
     --bg: #111214;
     --panel: #191b1e;
     --muted: #96999d;
     --orange: #f07832;
     --line: rgba(255, 255, 255, .13);
+    --header-bg: rgba(17, 18, 20, .94);
+    --text: #f3f1ed;
+    --text-muted: #999;
     --display: 'Manrope', sans-serif
 }
 
@@ -26,7 +30,7 @@ html {
 body {
     margin: 0;
     background: var(--bg);
-    color: #f3f1ed
+    color: var(--text)
 }
 
 a {
@@ -63,7 +67,7 @@ button {
 
 .header-scrolled {
     height: 72px;
-    background: rgba(17, 18, 20, .94);
+    background: var(--header-bg);
     backdrop-filter: blur(18px);
     border-color: var(--line)
 }
@@ -136,6 +140,31 @@ button {
 
 .desktop-nav a:hover {
     color: var(--orange)
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    margin-right: 14px;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 50%;
+    background: rgba(10, 10, 10, .12);
+    color: white;
+    transition: .2s
+}
+
+.theme-toggle:hover {
+    border-color: var(--orange);
+    color: var(--orange)
+}
+
+.header-scrolled .theme-toggle {
+    border-color: var(--line);
+    background: var(--panel);
+    color: var(--text)
 }
 
 .nav-cta,
@@ -707,7 +736,7 @@ h3 em {
 }
 
 .projects-section {
-    background: #111214
+    background: var(--bg)
 }
 
 .project-filters {
@@ -907,7 +936,7 @@ h3 em {
 }
 
 .contact-section {
-    background: #111214
+    background: var(--bg)
 }
 
 .contact-grid {
@@ -1124,6 +1153,137 @@ h3 em {
 
 .socials a:hover {
     color: var(--orange)
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f6f2;
+    --panel: #eeede8;
+    --muted: #696963;
+    --line: rgba(35, 35, 31, .15);
+    --header-bg: rgba(247, 246, 242, .94);
+    --text: #252521;
+    --text-muted: #686861;
+    color: var(--text);
+    background: var(--bg)
+}
+
+[data-theme="light"] .header-scrolled .desktop-nav a,
+[data-theme="light"] .header-scrolled .brand-word small {
+    color: var(--text-muted)
+}
+
+[data-theme="light"] .header-scrolled .theme-toggle {
+    border-color: var(--line)
+}
+
+[data-theme="light"] .services-section,
+[data-theme="light"] .why-section,
+[data-theme="light"] .footer,
+[data-theme="light"] .leader-card {
+    background: var(--panel)
+}
+
+[data-theme="light"] .projects-section,
+[data-theme="light"] .contact-section {
+    background: var(--bg)
+}
+
+[data-theme="light"] .service-card,
+[data-theme="light"] .contact-form-wrap {
+    background: #fff;
+    border-color: var(--line)
+}
+
+[data-theme="light"] .project-image {
+    background: #e5e3dd
+}
+
+[data-theme="light"] .contact-form input,
+[data-theme="light"] .contact-form textarea,
+[data-theme="light"] .contact-form select {
+    background: #f7f6f2;
+    border-color: var(--line);
+    color: var(--text)
+}
+
+[data-theme="light"] .mobile-nav {
+    background: #fff
+}
+
+[data-theme="light"] .header-scrolled .menu-toggle {
+    color: var(--text)
+}
+
+[data-theme="light"] .section-kicker,
+[data-theme="light"] .section-intro,
+[data-theme="light"] .section .eyebrow:not(.orange-text),
+[data-theme="light"] .about-copy>p:not(.lead),
+[data-theme="light"] .leadership-intro>p,
+[data-theme="light"] .leader-card p,
+[data-theme="light"] .service-info p,
+[data-theme="light"] .project-meta span:last-child,
+[data-theme="light"] .project-card>p,
+[data-theme="light"] .project-bottom,
+[data-theme="light"] .why-point p,
+[data-theme="light"] .contact-lead,
+[data-theme="light"] .contact-details span,
+[data-theme="light"] .footer-top>p {
+    color: var(--text-muted)
+}
+
+[data-theme="light"] h2 em,
+[data-theme="light"] h3 em {
+    color: #77766f
+}
+
+[data-theme="light"] .lead,
+[data-theme="light"] .project-bottom a,
+[data-theme="light"] .form-heading,
+[data-theme="light"] .success-state h3 {
+    color: var(--text)
+}
+
+[data-theme="light"] .theme-toggle:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px
+}
+
+[data-theme="light"] .project-filters button {
+    color: #5f5e58
+}
+
+[data-theme="light"] .project-status {
+    background: rgba(255, 255, 255, .88);
+    color: #252521
+}
+
+[data-theme="light"] .contact-details b,
+[data-theme="light"] .contact-details small,
+[data-theme="light"] .form-note,
+[data-theme="light"] .disclaimer,
+[data-theme="light"] .footer-bottom,
+[data-theme="light"] .socials a {
+    color: #77766f
+}
+
+[data-theme="light"] .contact-form label {
+    color: #5f5e58
+}
+
+[data-theme="light"] .contact-form input::placeholder,
+[data-theme="light"] .contact-form textarea::placeholder {
+    color: #88877f
+}
+
+[data-theme="light"] .button-ghost {
+    border-color: rgba(255, 255, 255, .65);
+    color: #fff
 }
 
 @media(max-width:900px) {
@@ -2257,4 +2417,54 @@ h3 em {
     .about-section .leader-info>p {
         min-height: 0
     }
+}
+
+[data-theme="light"] .project-bottom button {
+    color: var(--text)
+}
+
+[data-theme="light"] .project-specifications dt {
+    color: var(--text-muted)
+}
+
+[data-theme="light"] .project-specifications dd,
+[data-theme="light"] .vision-statement p,
+[data-theme="light"] .structure-role strong {
+    color: var(--text)
+}
+
+[data-theme="light"] .about-approach {
+    border-color: var(--line);
+    background: linear-gradient(135deg, #eeede8, #f7f6f2 70%)
+}
+
+[data-theme="light"] .approach-step,
+[data-theme="light"] .approach-note {
+    border-color: var(--line)
+}
+
+[data-theme="light"] .approach-step p,
+[data-theme="light"] .approach-note,
+[data-theme="light"] .about-approach-heading>p,
+[data-theme="light"] .structure-heading p,
+[data-theme="light"] .structure-role p,
+[data-theme="light"] .structure-role small,
+[data-theme="light"] .about-section .leader-info>p,
+[data-theme="light"] .leader-signature {
+    color: var(--text-muted)
+}
+
+[data-theme="light"] .company-structure {
+    border-color: var(--line);
+    background: linear-gradient(110deg, #eeede8, #f7f6f2)
+}
+
+[data-theme="light"] .structure-heading,
+[data-theme="light"] .structure-role+ .structure-role {
+    border-color: var(--line)
+}
+
+[data-theme="light"] .about-section .leader-card {
+    border-color: var(--line);
+    background: linear-gradient(145deg, #fff, #eeede8)
 }

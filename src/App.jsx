@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Menu, X, MapPin,
+  ArrowDownRight, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Menu, Moon, Sun, X, MapPin,
   Phone, Mail, Instagram, Linkedin, Facebook, CheckCircle2,
   Building2, Compass, ShieldCheck, Trees, Warehouse, Home,
   Map, Sparkles
@@ -23,7 +23,7 @@ function Reveal({ children, className = "", delay = 0 }) {
   return <motion.div className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
 }
 
-function Header() {
+function Header({ theme, onThemeToggle }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -46,6 +46,9 @@ function Header() {
     <nav className="desktop-nav">
       {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
     </nav>
+    <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} aria-pressed={theme === "light"} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+      {theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}
+    </button>
     <button className="nav-cta" onClick={() => go("contact")}>LET'S TALK <ArrowUpRight size={15}/></button>
     <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
     {open && <nav id="mobile-nav" className="mobile-nav">
@@ -279,5 +282,13 @@ function Footer() {
 }
 
 export default function App() {
-  return <><Header/><main><Hero/><Services/><Projects/><WhyUs/><About/><Contact/></main><Footer/></>;
+  const [theme, setTheme] = useState(() => window.localStorage.getItem("acrescout-theme") === "light" ? "light" : "dark");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    window.localStorage.setItem("acrescout-theme", theme);
+  }, [theme]);
+
+  return <><Header theme={theme} onThemeToggle={() => setTheme(current => current === "dark" ? "light" : "dark")}/><main><Hero/><Services/><Projects/><WhyUs/><About/><Contact/></main><Footer/></>;
 }
