@@ -142,13 +142,18 @@ button {
     color: var(--orange)
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
 .theme-toggle {
     width: 40px;
     height: 40px;
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    margin-right: 14px;
     border: 1px solid rgba(255, 255, 255, .3);
     border-radius: 50%;
     background: rgba(10, 10, 10, .12);
@@ -1157,11 +1162,12 @@ h3 em {
 
 [data-theme="light"] {
     color-scheme: light;
-    --bg: #f7f6f2;
-    --panel: #eeede8;
+    --bg: white;
+    --panel: white;
+    --footerbg: #f9f9f9;
     --muted: #696963;
     --line: rgba(35, 35, 31, .15);
-    --header-bg: rgba(247, 246, 242, .94);
+    --header-bg: #f9f9f9;
     --text: #252521;
     --text-muted: #686861;
     color: var(--text);
@@ -1181,7 +1187,7 @@ h3 em {
 [data-theme="light"] .why-section,
 [data-theme="light"] .footer,
 [data-theme="light"] .leader-card {
-    background: var(--panel)
+    background: var(--footerbg)
 }
 
 [data-theme="light"] .projects-section,
@@ -1202,7 +1208,7 @@ h3 em {
 [data-theme="light"] .contact-form input,
 [data-theme="light"] .contact-form textarea,
 [data-theme="light"] .contact-form select {
-    background: #f7f6f2;
+    background: #f9f9f9;
     border-color: var(--line);
     color: var(--text)
 }
@@ -1354,7 +1360,7 @@ h3 em {
     }
 
     .desktop-nav,
-    .header>.nav-cta {
+    .header-actions .nav-cta {
         display: none
     }
 
@@ -2435,7 +2441,7 @@ h3 em {
 
 [data-theme="light"] .about-approach {
     border-color: var(--line);
-    background: linear-gradient(135deg, #eeede8, #f7f6f2 70%)
+    background: linear-gradient(135deg, white, #f9f9f9 70%) 
 }
 
 [data-theme="light"] .approach-step,
@@ -2456,7 +2462,7 @@ h3 em {
 
 [data-theme="light"] .company-structure {
     border-color: var(--line);
-    background: linear-gradient(110deg, #eeede8, #f7f6f2)
+    background: linear-gradient(145deg, white, #f9f9f9 70%) 
 }
 
 [data-theme="light"] .structure-heading,
@@ -2466,5 +2472,5 @@ h3 em {
 
 [data-theme="light"] .about-section .leader-card {
     border-color: var(--line);
-    background: linear-gradient(145deg, #fff, #eeede8)
+    background: linear-gradient(145deg, #fff, #f9f9f9 70%)
 }

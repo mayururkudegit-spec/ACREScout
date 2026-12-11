@@ -46,15 +46,17 @@ function Header({ theme, onThemeToggle }) {
     <nav className="desktop-nav">
       {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
     </nav>
-    <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} aria-pressed={theme === "light"} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
-      {theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}
-    </button>
-    <button className="nav-cta" onClick={() => go("contact")}>LET'S TALK <ArrowUpRight size={15}/></button>
-    <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
-    {open && <nav id="mobile-nav" className="mobile-nav">
-      {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={(event) => { event.preventDefault(); go(id); }}>{label}<ArrowUpRight size={16}/></a>)}
-      <button onClick={() => go("contact")}>LET'S TALK <ArrowUpRight size={15}/></button>
-    </nav>}
+    <div className="header-actions">
+      <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} aria-pressed={theme === "light"} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+      </button>
+      <button className="nav-cta" onClick={() => go("contact")}>LET'S TALK <ArrowUpRight size={15} /></button>
+      <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+      {open && <nav id="mobile-nav" className="mobile-nav">
+        {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={(event) => { event.preventDefault(); go(id); }}>{label}<ArrowUpRight size={16} /></a>)}
+        <button onClick={() => go("contact")}>LET'S TALK <ArrowUpRight size={15} /></button>
+      </nav>}
+    </div>
   </header>;
 }
 
@@ -99,14 +101,14 @@ function Hero() {
     </div>
     <div className="hero-content">
       <motion.div className="eyebrow" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .3 }}><i></i> INSTITUTIONAL LAND DEVELOPERS & MASTER PLANNERS · NASHIK</motion.div>
-      <h2><span className="hero-white">Acquiring Prime Tarrains,</span><br/><span className="hero-muted">Engineering Generational Wealth.</span> <span className="hero-orange">{typed}<b className="cursor">|</b></span></h2>
+      <h2><span className="hero-white">Acquiring Prime Tarrains,</span><br /><span className="hero-muted">Engineering Generational Wealth.</span> <span className="hero-orange">{typed}<b className="cursor">|</b></span></h2>
       <p className="hero-copy">ACREScout commands premier land holdings, collector-sanctioned corridors, and bespoke private esates engineered for enduring capital appreciation and generational stewardship.</p>
       <div className="hero-actions" style={{ marginBottom: "25px" }}>
-        <a href="#projects" className="button button-orange">EXPLORE PROJECTS <ArrowUpRight size={16}/></a>
-        <a href="#about" className="button button-ghost">DISCOVER ACRE SCOUT <ArrowDownRight size={16}/></a>
+        <a href="#projects" className="button button-orange">EXPLORE PROJECTS <ArrowUpRight size={16} /></a>
+        <a href="#about" className="button button-ghost">DISCOVER ACRE SCOUT <ArrowDownRight size={16} /></a>
       </div>
     </div>
-    <div className="hero-bottom" ><span>Elevate Your Land Investment</span><div className="hero-progress">{heroImages.map((_, i) => <button key={i} className={active === i ? "active" : ""} onClick={() => setActive(i)} aria-label={`Show hero image ${i + 1}`}/>)}</div><span>SCROLL TO EXPLORE <ArrowDownRight size={14}/></span></div>
+    <div className="hero-bottom" ><span>Elevate Your Land Investment</span><div className="hero-progress">{heroImages.map((_, i) => <button key={i} className={active === i ? "active" : ""} onClick={() => setActive(i)} aria-label={`Show hero image ${i + 1}`} />)}</div><span>SCROLL TO EXPLORE <ArrowDownRight size={14} /></span></div>
     <div className="hero-vertical">ACREScout / Nashik, Maharashtra, INDIA</div>
   </section>;
 }
@@ -114,9 +116,9 @@ function Hero() {
 function Services() {
   const icons = [Map, Home, Building2, Warehouse, Compass, Trees];
   return <section className="section services-section" id="services">
-    <div className="section-kicker"><span>01 / WHAT WE DO</span><i/></div>
-    <div className="section-heading-row"><Reveal><p className="eyebrow orange-text">LAND. PROPERTY. POSSIBILITY.</p><h2>Find your place<br/><em>in what’s next.</em></h2></Reveal><Reveal delay={.1}><p className="section-intro">From a first plot to a larger development opportunity, explore the land categories and property services we help you navigate.</p></Reveal></div>
-    <div className="service-grid">{services.map((service, i) => { const Icon = icons[i]; return <Reveal key={service.title} delay={(i % 3) * .07}><article className="service-card"><div className="service-photo"><img src={service.image} alt={service.title}/><span className="service-number">{service.number}</span><span className="service-icon"><Icon size={20}/></span></div><div className="service-info"><h3>{service.title}</h3><p>{service.desc}</p><a href="#contact" aria-label={`Enquire about ${service.title}`}><span>ENQUIRE</span><ArrowUpRight size={17}/></a></div></article></Reveal>; })}</div>
+    <div className="section-kicker"><span>01 / WHAT WE DO</span><i /></div>
+    <div className="section-heading-row"><Reveal><p className="eyebrow orange-text">LAND. PROPERTY. POSSIBILITY.</p><h2>Find your place<br /><em>in what’s next.</em></h2></Reveal><Reveal delay={.1}><p className="section-intro">From a first plot to a larger development opportunity, explore the land categories and property services we help you navigate.</p></Reveal></div>
+    <div className="service-grid">{services.map((service, i) => { const Icon = icons[i]; return <Reveal key={service.title} delay={(i % 3) * .07}><article className="service-card"><div className="service-photo"><img src={service.image} alt={service.title} /><span className="service-number">{service.number}</span><span className="service-icon"><Icon size={20} /></span></div><div className="service-info"><h3>{service.title}</h3><p>{service.desc}</p><a href="#contact" aria-label={`Enquire about ${service.title}`}><span>ENQUIRE</span><ArrowUpRight size={17} /></a></div></article></Reveal>; })}</div>
   </section>;
 }
 
@@ -151,15 +153,15 @@ function ProjectDetailsModal({ project, onClose }) {
     <section className="project-dialog" role="dialog" aria-modal="true" aria-labelledby={`project-dialog-title-${project.id}`}>
       <div className="project-dialog-heading">
         <div><p className="eyebrow orange-text">{project.category} <span>/</span> {project.location}</p><h2 id={`project-dialog-title-${project.id}`}>{project.title}</h2></div>
-        <button className="project-modal-close" onClick={onClose} aria-label="Close project details"><X size={21}/></button>
+        <button className="project-modal-close" onClick={onClose} aria-label="Close project details"><X size={21} /></button>
       </div>
       <div className="project-dialog-content">
         <div className="project-dialog-gallery">
           <button className="project-gallery-feature" onClick={() => setActiveImage(0)} aria-label={`View image 1 of ${project.title} full screen`}>
-            <img src={gallery[0]} alt={`${project.title} - image 1`}/>
-            <span><Maximize2 size={16}/> VIEW FULL SCREEN</span>
+            <img src={gallery[0]} alt={`${project.title} - image 1`} />
+            <span><Maximize2 size={16} /> VIEW FULL SCREEN</span>
           </button>
-          <div className="project-gallery-thumbnails">{gallery.map((image, index) => <button key={image} onClick={() => setActiveImage(index)} aria-label={`View image ${index + 1} of ${project.title} full screen`}><img src={image} alt={`${project.title} - image ${index + 1}`} loading="lazy"/></button>)}</div>
+          <div className="project-gallery-thumbnails">{gallery.map((image, index) => <button key={image} onClick={() => setActiveImage(index)} aria-label={`View image ${index + 1} of ${project.title} full screen`}><img src={image} alt={`${project.title} - image ${index + 1}`} loading="lazy" /></button>)}</div>
         </div>
         <div className="project-dialog-details">
           <span className="project-status-detail">{project.status}</span>
@@ -172,16 +174,16 @@ function ProjectDetailsModal({ project, onClose }) {
             <div><dt>Location</dt><dd>{project.location}</dd></div>
           </dl>
           <p className="project-detail-note">Project information and imagery are illustrative. Confirm current plot dimensions, approvals, availability and pricing with our team.</p>
-          <a className="button button-orange project-enquire" href="#contact" onClick={onClose}>ENQUIRE ABOUT THIS PROJECT <ArrowUpRight size={16}/></a>
+          <a className="button button-orange project-enquire" href="#contact" onClick={onClose}>ENQUIRE ABOUT THIS PROJECT <ArrowUpRight size={16} /></a>
         </div>
       </div>
     </section>
     {activeImage !== null && <div className="image-lightbox" style={{ "--lightbox-image": `url("${gallery[activeImage]}")` }} role="dialog" aria-modal="true" aria-label={`${project.title} image gallery`} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveImage(null); }}>
-      <button className="lightbox-close" onClick={() => setActiveImage(null)} aria-label="Close full-screen image"><X size={24}/></button>
-      {gallery.length > 1 && <button className="lightbox-arrow lightbox-previous" onClick={() => setActiveImage((activeImage - 1 + gallery.length) % gallery.length)} aria-label="Previous image"><ChevronLeft size={30}/></button>}
-      <img className="lightbox-image" src={gallery[activeImage]} alt={`${project.title} - image ${activeImage + 1} of ${gallery.length}`}/>
+      <button className="lightbox-close" onClick={() => setActiveImage(null)} aria-label="Close full-screen image"><X size={24} /></button>
+      {gallery.length > 1 && <button className="lightbox-arrow lightbox-previous" onClick={() => setActiveImage((activeImage - 1 + gallery.length) % gallery.length)} aria-label="Previous image"><ChevronLeft size={30} /></button>}
+      <img className="lightbox-image" src={gallery[activeImage]} alt={`${project.title} - image ${activeImage + 1} of ${gallery.length}`} />
       <span className="lightbox-count">{activeImage + 1} / {gallery.length}</span>
-      {gallery.length > 1 && <button className="lightbox-arrow lightbox-next" onClick={() => setActiveImage((activeImage + 1) % gallery.length)} aria-label="Next image"><ChevronRight size={30}/></button>}
+      {gallery.length > 1 && <button className="lightbox-arrow lightbox-next" onClick={() => setActiveImage((activeImage + 1) % gallery.length)} aria-label="Next image"><ChevronRight size={30} /></button>}
     </div>}
   </div>;
 }
@@ -192,15 +194,15 @@ function Projects() {
   const filters = ["All", "Residential Plots", "Commercial", "Industrial", "Agricultural"];
   const shown = useMemo(() => filter === "All" ? projects : projects.filter(p => p.category === filter), [filter]);
   return <section className="section projects-section" id="projects">
-    <div className="section-kicker"><span>02 / SELECTED OPPORTUNITIES</span><i/></div>
-    <div className="section-heading-row"><Reveal><p className="eyebrow orange-text">A CLOSER LOOK AT THE LAND</p><h2>Possibility takes<br/><em>many forms.</em></h2></Reveal><Reveal delay={.1}><p className="section-intro">A preview of the kinds of opportunities AcreScout is built to help you discover. Project information shown here is illustrative until verified details are added.</p></Reveal></div>
+    <div className="section-kicker"><span>02 / SELECTED OPPORTUNITIES</span><i /></div>
+    <div className="section-heading-row"><Reveal><p className="eyebrow orange-text">A CLOSER LOOK AT THE LAND</p><h2>Possibility takes<br /><em>many forms.</em></h2></Reveal><Reveal delay={.1}><p className="section-intro">A preview of the kinds of opportunities AcreScout is built to help you discover. Project information shown here is illustrative until verified details are added.</p></Reveal></div>
     <div className="project-filters">{filters.map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "selected" : ""}>{f}</button>)}</div>
     <motion.div layout className="project-grid">{shown.map((project, i) => <motion.article layout key={project.id} className={`project-card ${i === 0 && filter === "All" ? "project-featured" : ""}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .4 }}>
-      <div className="project-image"><img src={project.image} alt={project.title}/><span className="project-status">{project.status}</span><button type="button" className="project-open" onClick={() => setSelectedProject(project)} aria-label={`View details for ${project.title}`}><ArrowUpRight/></button></div>
-      <div className="project-meta"><span>{project.category}</span><span>{project.location}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-bottom"><span>{project.size}</span><button type="button" onClick={() => setSelectedProject(project)}>VIEW DETAILS <ArrowUpRight size={14}/></button></div>
+      <div className="project-image"><img src={project.image} alt={project.title} /><span className="project-status">{project.status}</span><button type="button" className="project-open" onClick={() => setSelectedProject(project)} aria-label={`View details for ${project.title}`}><ArrowUpRight /></button></div>
+      <div className="project-meta"><span>{project.category}</span><span>{project.location}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-bottom"><span>{project.size}</span><button type="button" onClick={() => setSelectedProject(project)}>VIEW DETAILS <ArrowUpRight size={14} /></button></div>
     </motion.article>)}</motion.div>
     <p className="disclaimer">Project names, images, availability and descriptions are illustrative placeholders and must be replaced with verified company listings before publication.</p>
-    {selectedProject && <ProjectDetailsModal project={selectedProject} onClose={() => setSelectedProject(null)}/>}
+    {selectedProject && <ProjectDetailsModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
   </section>;
 }
 
@@ -211,8 +213,8 @@ function WhyUs() {
     ["03", "A considered approach", "Opportunities explored with practical needs, intended use and long-term potential in mind."]
   ];
   return <section className="why-section">
-    <div className="why-image"><img src="https://images.stockcake.com/public/1/3/6/136d4b1d-eb65-444f-94da-b9261f9e3d02_large/sunset-city-sanctuary-stockcake.jpg" alt="Architectural concrete building detail"/><div className="why-image-label">THOUGHTFUL BY DESIGN / 2026</div></div>
-    <div className="why-content"><p className="eyebrow orange-text">03 / THE ACRE SCOUT DIFFERENCE</p><h2>Good decisions<br/>begin with <em>clarity.</em></h2><div className="why-points">{points.map(([n, title, desc]) => <div className="why-point" key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={17}/></div>)}</div></div>
+    <div className="why-image"><img src="https://images.stockcake.com/public/1/3/6/136d4b1d-eb65-444f-94da-b9261f9e3d02_large/sunset-city-sanctuary-stockcake.jpg" alt="Architectural concrete building detail" /><div className="why-image-label">THOUGHTFUL BY DESIGN / 2026</div></div>
+    <div className="why-content"><p className="eyebrow orange-text">03 / THE ACRE SCOUT DIFFERENCE</p><h2>Good decisions<br />begin with <em>clarity.</em></h2><div className="why-points">{points.map(([n, title, desc]) => <div className="why-point" key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={17} /></div>)}</div></div>
   </section>;
 }
 
@@ -225,29 +227,29 @@ function About() {
   ];
 
   return <section className="section about-section" id="about">
-    <div className="section-kicker"><span>04 / ABOUT ACRE SCOUT</span><i/></div>
+    <div className="section-kicker"><span>04 / ABOUT ACRE SCOUT</span><i /></div>
     <div className="about-grid">
-      <Reveal className="about-heading"><p className="eyebrow orange-text">NASHIK ROOTED. FUTURE FOCUSED.</p><h2>Land is the beginning<br/>of something<br/><em>lasting.</em></h2></Reveal>
+      <Reveal className="about-heading"><p className="eyebrow orange-text">NASHIK ROOTED. FUTURE FOCUSED.</p><h2>Land is the beginning<br />of something<br /><em>lasting.</em></h2></Reveal>
       <Reveal className="about-copy" delay={.12}>
         <p className="lead">We believe a good land decision starts with clear information, a thoughtful search and a real understanding of what matters to you.</p>
         <p>Based in Nashik, AcreScout helps people explore residential, commercial, industrial and agricultural opportunities. We bring local perspective to the search and make space for the right questions at every step.</p>
         <div className="vision-statement"><span>OUR VISION</span><p>Make discovering land feel more considered, more transparent and better connected to the future people want to build.</p></div>
-        <a className="text-link" href="#contact">START A CONVERSATION <ArrowUpRight size={16}/></a>
+        <a className="text-link" href="#contact">START A CONVERSATION <ArrowUpRight size={16} /></a>
       </Reveal>
     </div>
     <div className="about-image-wrap about-landscape">
-      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85" alt="Aerial view of green land and fields"/>
-      <div className="about-image-secondary"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Contemporary property design"/></div>
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85" alt="Aerial view of green land and fields" />
+      <div className="about-image-secondary"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Contemporary property design" /></div>
       <div className="image-caption"><span>01</span><span>LAND. SPACE. POSSIBILITY.</span><span>ACRESCOUT / NASHIK</span></div>
-      <div className="image-stamp"><Compass size={23}/><span>ROOTED IN<br/>LOCAL KNOWLEDGE</span></div>
+      <div className="image-stamp"><Compass size={23} /><span>ROOTED IN<br />LOCAL KNOWLEDGE</span></div>
     </div>
     <div className="about-approach">
-      <div className="about-approach-heading"><span className="eyebrow orange-text">A CLEARER WAY FORWARD</span><h3>From first conversation<br/>to a considered <em>next step.</em></h3><p>Every search is different. Our approach helps you organise the questions and details that shape a property decision.</p></div>
+      <div className="about-approach-heading"><span className="eyebrow orange-text">A CLEARER WAY FORWARD</span><h3>From first conversation<br />to a considered <em>next step.</em></h3><p>Every search is different. Our approach helps you organise the questions and details that shape a property decision.</p></div>
       <ol className="approach-steps">{approach.map(([number, title, description]) => <li className="approach-step" key={number}><span className="approach-number">{number}</span><span className="approach-marker"></span><h4>{title}</h4><p>{description}</p></li>)}</ol>
       <p className="approach-note">Project information, documents, approvals, availability and pricing vary by opportunity. Confirm the details for each property before making a decision.</p>
     </div>
     <div className="leadership">
-      <div className="leadership-intro"><div><span className="eyebrow orange-text">THE PEOPLE BEHIND THE VISION</span><h3>Leadership with<br/><em>local perspective.</em></h3></div><p>A close-knit team bringing together financial leadership and technology, with a shared focus on making land discovery clearer for customers.</p></div>
+      <div className="leadership-intro"><div><span className="eyebrow orange-text">THE PEOPLE BEHIND THE VISION</span><h3>Leadership with<br /><em>local perspective.</em></h3></div><p>A close-knit team bringing together financial leadership and technology, with a shared focus on making land discovery clearer for customers.</p></div>
       <div className="company-structure">
         <div className="structure-heading"><span>OUR TEAM STRUCTURE</span><p>Leadership and technology, working together around a more considered property search.</p></div>
         <div className="structure-roles">
@@ -255,7 +257,7 @@ function About() {
           <div className="structure-role"><span>02</span><div><small>TECHNOLOGY</small><strong>Mayur Urkude</strong><p>Technology and digital experience</p></div></div>
         </div>
       </div>
-      <div className="leader-cards">{leaders.map((leader, i) => <Reveal key={leader.name} delay={i * .08}><article className="leader-card"><div className="leader-photo"><img src={leader.image} alt={leader.name} loading="lazy" decoding="async"/><span className="leader-index">0{i + 1}</span><span className="leader-role">{leader.role}</span></div><div className="leader-info"><h4>{leader.name}</h4><p>{leader.education.split(".")[0]}.</p><span className="leader-signature">ACRESCOUT <i/></span></div></article></Reveal>)}</div>
+      <div className="leader-cards">{leaders.map((leader, i) => <Reveal key={leader.name} delay={i * .08}><article className="leader-card"><div className="leader-photo"><img src={leader.image} alt={leader.name} loading="lazy" decoding="async" /><span className="leader-index">0{i + 1}</span><span className="leader-role">{leader.role}</span></div><div className="leader-info"><h4>{leader.name}</h4><p>{leader.education.split(".")[0]}.</p><span className="leader-signature">ACRESCOUT <i /></span></div></article></Reveal>)}</div>
     </div>
   </section>;
 }
@@ -266,19 +268,19 @@ function Contact() {
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const submit = (e) => { e.preventDefault(); setSubmitted(true); };
   return <section className="section contact-section" id="contact">
-    <div className="section-kicker"><span>05 / LET'S CONNECT</span><i/></div>
+    <div className="section-kicker"><span>05 / LET'S CONNECT</span><i /></div>
     <div className="contact-grid">
-      <div className="contact-copy"><p className="eyebrow orange-text">YOUR NEXT CHAPTER STARTS HERE</p><h2>Have land<br/>on your <em>mind?</em></h2><p className="contact-lead">Tell us what you’re looking for. We’ll help you take the next step with a clear conversation.</p>
-        <div className="contact-details"><div><MapPin/><span><b>VISIT US</b>Nashik, Maharashtra, India</span></div><div><Phone/><span><b>CALL US</b>+91 93217 62582 <small>Placeholder — update before launch</small></span></div><div><Mail/><span><b>EMAIL</b>custome@acrescout.in <small>Placeholder — update before launch</small></span></div></div>
+      <div className="contact-copy"><p className="eyebrow orange-text">YOUR NEXT CHAPTER STARTS HERE</p><h2>Have land<br />on your <em>mind?</em></h2><p className="contact-lead">Tell us what you’re looking for. We’ll help you take the next step with a clear conversation.</p>
+        <div className="contact-details"><div><MapPin /><span><b>VISIT US</b>Nashik, Maharashtra, India</span></div><div><Phone /><span><b>CALL US</b>+91 93217 62582 <small>Placeholder — update before launch</small></span></div><div><Mail /><span><b>EMAIL</b>acrescoutnashik@gmail.com <small>Placeholder — update before launch</small></span></div></div>
       </div>
-      <div className="contact-form-wrap">{submitted ? <div className="success-state"><CheckCircle2 size={42}/><h3>Thanks for reaching out.</h3><p>Your enquiry has been captured in this demo interface. Connect a backend or form service to receive submissions.</p><button className="button button-orange" onClick={() => { setSubmitted(false); setForm({ name: "", phone: "", email: "", type: "Residential Plots", message: "" }); }}>SEND ANOTHER ENQUIRY</button></div> : <form onSubmit={submit} className="contact-form"><div className="form-heading"><span>ENQUIRY FORM</span><Sparkles size={17}/></div><label>Your name<input required name="name" value={form.name} onChange={update} placeholder="Enter your full name"/></label><div className="form-two"><label>Phone number<input required name="phone" value={form.phone} onChange={update} placeholder="+91"/></label><label>Email address<input type="email" name="email" value={form.email} onChange={update} placeholder="you@example.com"/></label></div><label>I'm interested in<select name="type" value={form.type} onChange={update}><option>Residential Plots</option><option>NA Plots</option><option>Commercial</option><option>Industrial</option><option>Agricultural Land</option><option>Land Development</option><option>Other</option></select></label><label>Tell us a little more<textarea name="message" value={form.message} onChange={update} rows="3" placeholder="Share your requirements..."/></label><button className="button button-orange form-submit" type="submit">SUBMIT ENQUIRY <ArrowUpRight size={16}/></button><p className="form-note">Demo form only. Connect an email, CRM or backend service to process enquiries.</p></form>}</div>
+      <div className="contact-form-wrap">{submitted ? <div className="success-state"><CheckCircle2 size={42} /><h3>Thanks for reaching out.</h3><p>Your enquiry has been captured in this demo interface. Connect a backend or form service to receive submissions.</p><button className="button button-orange" onClick={() => { setSubmitted(false); setForm({ name: "", phone: "", email: "", type: "Residential Plots", message: "" }); }}>SEND ANOTHER ENQUIRY</button></div> : <form onSubmit={submit} className="contact-form"><div className="form-heading"><span>ENQUIRY FORM</span><Sparkles size={17} /></div><label>Your name<input required name="name" value={form.name} onChange={update} placeholder="Enter your full name" /></label><div className="form-two"><label>Phone number<input required name="phone" value={form.phone} onChange={update} placeholder="+91" /></label><label>Email address<input type="email" name="email" value={form.email} onChange={update} placeholder="you@example.com" /></label></div><label>I'm interested in<select name="type" value={form.type} onChange={update}><option>Residential Plots</option><option>NA Plots</option><option>Commercial</option><option>Industrial</option><option>Agricultural Land</option><option>Land Development</option><option>Other</option></select></label><label>Tell us a little more<textarea name="message" value={form.message} onChange={update} rows="3" placeholder="Share your requirements..." /></label><button className="button button-orange form-submit" type="submit">SUBMIT ENQUIRY <ArrowUpRight size={16} /></button><p className="form-note">Demo form only. Connect an email, CRM or backend service to process enquiries.</p></form>}</div>
     </div>
   </section>;
 }
 
 function Footer() {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  return <footer className="footer"><div className="footer-top"><a className="brand footer-brand" href="#home"><span className="brand-mark"><span></span><span></span><span></span></span><span className="brand-word">ACRE<span>SCOUT</span><small>LAND. THOUGHTFULLY DISCOVERED.</small></span></a><p>Discover land with a clearer point of view.<br/>Rooted in Nashik. Open to possibility.</p><a className="footer-back" href="#home" onClick={(e) => { e.preventDefault(); go("home"); }}>BACK TO TOP <ArrowUpRight size={16}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ACRE SCOUT. ALL RIGHTS RESERVED.</span><span>NASHIK, MAHARASHTRA, INDIA</span><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram/></a><a href="#contact" aria-label="LinkedIn"><Linkedin/></a><a href="#contact" aria-label="Facebook"><Facebook/></a></div></div></footer>;
+  return <footer className="footer"><div className="footer-top"><a className="brand footer-brand" href="#home"><span className="brand-mark"><span></span><span></span><span></span></span><span className="brand-word">ACRE<span>SCOUT</span><small>LAND. THOUGHTFULLY DISCOVERED.</small></span></a><p>Discover land with a clearer point of view.<br />Rooted in Nashik. Open to possibility.</p><a className="footer-back" href="#home" onClick={(e) => { e.preventDefault(); go("home"); }}>BACK TO TOP <ArrowUpRight size={16} /></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ACRE SCOUT. ALL RIGHTS RESERVED.</span><span>NASHIK, MAHARASHTRA, INDIA</span><div className="socials"><a href="#contact" aria-label="Instagram"><Instagram /></a><a href="#contact" aria-label="LinkedIn"><Linkedin /></a><a href="#contact" aria-label="Facebook"><Facebook /></a></div></div></footer>;
 }
 
 export default function App() {
@@ -290,5 +292,5 @@ export default function App() {
     window.localStorage.setItem("acrescout-theme", theme);
   }, [theme]);
 
-  return <><Header theme={theme} onThemeToggle={() => setTheme(current => current === "dark" ? "light" : "dark")}/><main><Hero/><Services/><Projects/><WhyUs/><About/><Contact/></main><Footer/></>;
+  return <><Header theme={theme} onThemeToggle={() => setTheme(current => current === "dark" ? "light" : "dark")} /><main><Hero /><Services /><Projects /><WhyUs /><About /><Contact /></main><Footer /></>;
 }
