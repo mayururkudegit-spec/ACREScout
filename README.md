@@ -57,3 +57,7 @@ The contact form submits to the Node.js API in `ACREScoutBackend`.
 3. Start MongoDB, then run `npm install` and `npm run dev` in `ACREScoutBackend`.
 4. Copy `.env.example` to `.env` in this project if the API is not at `http://localhost:5000/api`.
 5. Run `npm run dev` for the frontend and visit `http://localhost:5173/admin` to sign in and view enquiries.
+
+## Production routing
+
+The Vercel rewrite in `vercel.json` serves the React app for direct visits to `/admin` and its nested paths. Configure `VITE_API_URL` in the hosting provider to point to the deployed backend API before building.
