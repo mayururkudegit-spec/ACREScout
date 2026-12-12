@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, LogOut, RefreshCw, ShieldCheck } from "lucide-react";
 
 const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+const emptyCredentials = () => ({ username: "", password: "" });
 
 async function readResponse(response) {
   const result = await response.json().catch(() => ({}));
@@ -24,7 +25,7 @@ export default function AdminPortal() {
   const [loadingEnquiries, setLoadingEnquiries] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [credentials, setCredentials] = useState({ username: "", password: "" });
+  const [credentials, setCredentials] = useState(emptyCredentials);
 
   const loadEnquiries = useCallback(async () => {
     setLoadingEnquiries(true);
@@ -73,21 +74,32 @@ export default function AdminPortal() {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    const clearCredentials = () => setCredentials(emptyCredentials());
+    window.addEventListener("pagehide", clearCredentials);
+    window.addEventListener("pageshow", clearCredentials);
+    return () => {
+      window.removeEventListener("pagehide", clearCredentials);
+      window.removeEventListener("pageshow", clearCredentials);
+    };
+  }, []);
+
   const signIn = async (event) => {
     event.preventDefault();
     setSubmitting(true);
     setError("");
+    const body = JSON.stringify(credentials);
+    setCredentials(emptyCredentials());
     try {
       const response = await fetch(`${apiUrl}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify(credentials)
+        body
       });
       const result = await readResponse(response);
       setUsername(result.username);
       setAuthenticated(true);
-      setCredentials({ username: "", password: "" });
       await loadEnquiries();
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Unable to sign in");
@@ -98,6 +110,7 @@ export default function AdminPortal() {
 
   const signOut = async () => {
     setError("");
+    setCredentials(emptyCredentials());
     try {
       const response = await fetch(`${apiUrl}/auth/logout`, {
         method: "POST",

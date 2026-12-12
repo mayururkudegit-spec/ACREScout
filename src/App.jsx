@@ -43,9 +43,9 @@ function Header({ theme, onThemeToggle }) {
       <span className="brand-mark"><span></span><span></span><span></span></span>
       <span className="brand-word">ACRE<span>SCOUT</span><small>LAND. THOUGHTFULLY DISCOVERED.</small></span>
     </a>
-    <nav className="desktop-nav">
-      {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
+    <nav className="desktop-nav"> 
       <a href="/admin">ADMIN</a>
+      {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
     </nav>
     <div className="header-actions">
       <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} aria-pressed={theme === "light"} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
