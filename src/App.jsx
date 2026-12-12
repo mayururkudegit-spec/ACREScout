@@ -45,6 +45,7 @@ function Header({ theme, onThemeToggle }) {
     </a>
     <nav className="desktop-nav">
       {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
+      <a href="/admin">ADMIN</a>
     </nav>
     <div className="header-actions">
       <button className="theme-toggle" type="button" onClick={onThemeToggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} aria-pressed={theme === "light"} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
@@ -54,6 +55,7 @@ function Header({ theme, onThemeToggle }) {
       <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       {open && <nav id="mobile-nav" className="mobile-nav">
         {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={(event) => { event.preventDefault(); go(id); }}>{label}<ArrowUpRight size={16} /></a>)}
+        <a href="/admin" onClick={() => setOpen(false)}>ADMIN <ArrowUpRight size={16} /></a>
         <button onClick={() => go("contact")}>LET'S TALK <ArrowUpRight size={15} /></button>
       </nav>}
     </div>
@@ -265,15 +267,41 @@ function About() {
 function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", type: "Residential Plots", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const submit = (e) => { e.preventDefault(); setSubmitted(true); };
+  const submit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+      const response = await fetch(`${apiUrl}/enquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form)
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to submit your enquiry");
+      }
+
+      setSubmitted(true);
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : "Unable to submit your enquiry");
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return <section className="section contact-section" id="contact">
     <div className="section-kicker"><span>05 / LET'S CONNECT</span><i /></div>
     <div className="contact-grid">
       <div className="contact-copy"><p className="eyebrow orange-text">YOUR NEXT CHAPTER STARTS HERE</p><h2>Have land<br />on your <em>mind?</em></h2><p className="contact-lead">Tell us what you’re looking for. We’ll help you take the next step with a clear conversation.</p>
         <div className="contact-details"><div><MapPin /><span><b>VISIT US</b>Nashik, Maharashtra, India</span></div><div><Phone /><span><b>CALL US</b>+91 93217 62582 <small>Contact details are subject to confirmation before launch.</small></span></div><div><Mail /><span><b>EMAIL</b>acrescoutnashik@gmail.com <small>Contact details are subject to confirmation before launch.</small></span></div></div>
       </div>
-      <div className="contact-form-wrap">{submitted ? <div className="success-state"><CheckCircle2 size={42} /><h3>Thanks for reaching out.</h3><p>Your enquiry has been captured in this demo interface. Connect a backend or form service to receive submissions.</p><button className="button button-orange" onClick={() => { setSubmitted(false); setForm({ name: "", phone: "", email: "", type: "Residential Plots", message: "" }); }}>SEND ANOTHER ENQUIRY</button></div> : <form onSubmit={submit} className="contact-form"><div className="form-heading"><span>ENQUIRY FORM</span><Sparkles size={17} /></div><label>Your name<input required name="name" value={form.name} onChange={update} placeholder="Enter your full name" /></label><div className="form-two"><label>Phone number<input required name="phone" value={form.phone} onChange={update} placeholder="+91" /></label><label>Email address<input type="email" name="email" value={form.email} onChange={update} placeholder="you@example.com" /></label></div><label>I'm interested in<select name="type" value={form.type} onChange={update}><option>Residential Plots</option><option>NA Plots</option><option>Commercial</option><option>Industrial</option><option>Agricultural Land</option><option>Land Development</option><option>Other</option></select></label><label>Tell us a little more<textarea name="message" value={form.message} onChange={update} rows="3" placeholder="Share your requirements..." /></label><button className="button button-orange form-submit" type="submit">SUBMIT ENQUIRY <ArrowUpRight size={16} /></button><p className="form-note">Demo form only. Connect an email, CRM or backend service to process enquiries.</p></form>}</div>
+      <div className="contact-form-wrap">{submitted ? <div className="success-state"><CheckCircle2 size={42} /><h3>Thanks for reaching out.</h3><p>Your enquiry has been submitted successfully. Our team will contact you soon.</p><button className="button button-orange" onClick={() => { setSubmitted(false); setError(""); setForm({ name: "", phone: "", email: "", type: "Residential Plots", message: "" }); }}>SEND ANOTHER ENQUIRY</button></div> : <form onSubmit={submit} className="contact-form"><div className="form-heading"><span>ENQUIRY FORM</span><Sparkles size={17} /></div><label>Your name<input required minLength="2" maxLength="100" name="name" value={form.name} onChange={update} placeholder="Enter your full name" /></label><div className="form-two"><label>Phone number<input required minLength="7" maxLength="20" name="phone" value={form.phone} onChange={update} placeholder="+91" /></label><label>Email address<input type="email" maxLength="254" name="email" value={form.email} onChange={update} placeholder="you@example.com" /></label></div><label>I'm interested in<select name="type" value={form.type} onChange={update}><option>Residential Plots</option><option>NA Plots</option><option>Commercial</option><option>Industrial</option><option>Agricultural Land</option><option>Land Development</option><option>Other</option></select></label><label>Tell us a little more<textarea name="message" maxLength="1000" value={form.message} onChange={update} rows="3" placeholder="Share your requirements..." /></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-orange form-submit" type="submit" disabled={submitting}>{submitting ? "SUBMITTING..." : <>SUBMIT ENQUIRY <ArrowUpRight size={16} /></>}</button><p className="form-note">Your details are used only to respond to this enquiry.</p></form>}</div>
     </div>
   </section>;
 }
