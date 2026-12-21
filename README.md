@@ -28,8 +28,7 @@ npm run preview
 - About section with leadership placeholders for Arvind Aher, Vishwas Khairnar and Mayur.
 - Service cards for NA plots, residential, commercial, industrial, layouts and agricultural land.
 - Project category filters.
-- API-backed contact form with client-side validation and submission feedback.
-- Admin sign-in and enquiry inbox at `/admin`.
+- Web3Forms-backed contact form with client-side validation and submission feedback.
 - Framer Motion reveal animations and Lucide icons.
 
 ## Important before launch
@@ -38,7 +37,7 @@ npm run preview
 2. Replace project names, imagery, location details, status and availability with verified project information. Current projects are illustrative placeholders.
 3. Replace the phone number and email placeholders in `src/App.jsx`.
 4. Replace the temporary stock portraits with the actual founder photographs, and add the company logo and verified company profile.
-5. Configure the enquiry API as described below.
+5. Verify the Web3Forms destination email and domain settings.
 6. Review image licensing and use owned or appropriately licensed production photography.
 7. Add privacy policy, terms, cookie notice if applicable, and any required property/legal disclosures.
 
@@ -48,16 +47,8 @@ npm run preview
 - `src/styles.css` — visual system and responsive styling.
 - `src/data.js` — editable service, project and leadership content.
 
-## Enquiry API
+## Enquiry storage and email
 
-The contact form submits to the Node.js API in `ACREScoutBackend`.
+The contact form submits directly to Web3Forms. Web3Forms stores submissions and sends each enquiry to the configured destination email.
 
-1. Copy `ACREScoutBackend/.env.example` to `.env` in the backend folder.
-2. Set `MONGODB_URI`, choose an `ADMIN_PASSWORD` (at least 12 characters), and set a random `ADMIN_SESSION_SECRET` (at least 32 characters). The initial admin username defaults to `admin`.
-3. Start MongoDB, then run `npm install` and `npm run dev` in `ACREScoutBackend`.
-4. Copy `.env.example` to `.env` in this project if the API is not at `http://localhost:5000/api`.
-5. Run `npm run dev` for the frontend and visit `http://localhost:5173/admin` to sign in and view enquiries.
-
-## Production routing
-
-The Vercel rewrite in `vercel.json` serves the React app for direct visits to `/admin` and its nested paths. Configure `VITE_API_URL` in the hosting provider to point to the deployed backend API before building.
+No backend or database setup is required. The access key and destination email are configured in `src/App.jsx`.

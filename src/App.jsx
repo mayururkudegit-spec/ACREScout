@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Menu, Moon, Sun, X, MapPin,
   Phone, Mail, Instagram, Linkedin, Facebook, CheckCircle2,
@@ -20,7 +20,26 @@ const navItems = [
 ];
 
 function Reveal({ children, className = "", delay = 0 }) {
-  return <motion.div className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
+  const reduceMotion = useReducedMotion();
+  const revealRef = useRef(null);
+  const inView = useInView(revealRef, {
+    once: false,
+    amount: 0.12,
+    margin: "-8% 0px -8% 0px"
+  });
+  const visible = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
+  const hidden = reduceMotion
+    ? { opacity: 1 }
+    : { opacity: 0, y: 72, scale: 0.82, filter: "blur(10px)" };
+  return <motion.div
+    ref={revealRef}
+    className={`bubble-reveal ${className}`}
+    initial={hidden}
+    animate={inView ? visible : hidden}
+    transition={{ duration: 0.9, delay, ease: [0.16, 1, 0.3, 1] }}
+  >
+    {children}
+  </motion.div>;
 }
 
 function Header({ theme, onThemeToggle }) {
@@ -41,10 +60,9 @@ function Header({ theme, onThemeToggle }) {
   return <header className={`header ${scrolled ? "header-scrolled" : ""}`}>
     <a className="brand" href="#home" onClick={(e) => { e.preventDefault(); go("home"); }}>
       <span className="brand-mark"><span></span><span></span><span></span></span>
-      <span className="brand-word">ACRE<span>SCOUT</span><small>LAND. THOUGHTFULLY DISCOVERED.</small></span>
+      <span className="brand-word"><strong>ACRE</strong><span>SCOUT</span><small>LAND. THOUGHTFULLY DISCOVERED.</small></span>
     </a>
     <nav className="desktop-nav"> 
-      <a href="/admin">ADMIN</a>
       {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
     </nav>
     <div className="header-actions">
@@ -55,7 +73,6 @@ function Header({ theme, onThemeToggle }) {
       <button className="menu-toggle" aria-label="Toggle menu" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       {open && <nav id="mobile-nav" className="mobile-nav">
         {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={(event) => { event.preventDefault(); go(id); }}>{label}<ArrowUpRight size={16} /></a>)}
-        <a href="/admin" onClick={() => setOpen(false)}>ADMIN <ArrowUpRight size={16} /></a>
         <button onClick={() => go("contact")}>LET'S TALK <ArrowUpRight size={15} /></button>
       </nav>}
     </div>
@@ -90,11 +107,41 @@ function Hero() {
           {Array.from({ length: 12 }).map((_, i) => <motion.div
             key={`${active}-${i}`}
             className="hero-slice"
-            style={{ backgroundImage: `url(${heroImages[active]})`, backgroundPosition: `${(i / 11) * 100}% center` }}
-            initial={{ scaleY: 0, opacity: .4 }}
-            animate={{ scaleY: 1, opacity: 1 }}
-            exit={{ scaleY: 0, opacity: .3 }}
-            transition={{ duration: .8, delay: i * .045, ease: [0.76, 0, 0.24, 1] }}
+            style={{
+              backgroundImage: `url(${heroImages[active]})`,
+              backgroundPosition: `${(i / 11) * 100}% center`,
+              "--slice-origin": i < 6 ? "right center" : "left center",
+              zIndex: 12 - Math.abs(i - 5.5)
+            }}
+            initial={{
+              clipPath: "polygon(50% 0, 50% 0, 50% 100%, 50% 100%)",
+              rotateY: i < 6 ? -62 : 62,
+              x: i < 6 ? Math.abs(i - 5.5) * 3 : -Math.abs(i - 5.5) * 3,
+              scaleX: 0.34,
+              filter: "saturate(.35) brightness(.65)",
+              opacity: 0.15
+            }}
+            animate={{
+              clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+              rotateY: 0,
+              x: 0,
+              scaleX: 1,
+              filter: "saturate(.7) brightness(1)",
+              opacity: 1
+            }}
+            exit={{
+              clipPath: "polygon(50% 0, 50% 0, 50% 100%, 50% 100%)",
+              rotateY: i < 6 ? 62 : -62,
+              x: i < 6 ? -Math.abs(i - 5.5) * 3 : Math.abs(i - 5.5) * 3,
+              scaleX: 0.34,
+              filter: "saturate(.35) brightness(.65)",
+              opacity: 0.15
+            }}
+            transition={{
+              duration: 1.05,
+              delay: Math.abs(i - 5.5) * 0.055,
+              ease: [0.16, 1, 0.3, 1]
+            }}
           />)}
         </div>
       </AnimatePresence>
@@ -190,7 +237,33 @@ function ProjectDetailsModal({ project, onClose }) {
   </div>;
 }
 
+function ProjectCard({ project, featured, index, reduceMotion, onOpen }) {
+  const cardRef = useRef(null);
+  const inView = useInView(cardRef, {
+    once: false,
+    amount: 0.12,
+    margin: "-8% 0px -8% 0px"
+  });
+  const visible = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
+  const hidden = reduceMotion
+    ? visible
+    : { opacity: 0, y: 75, scale: 0.78, filter: "blur(9px)" };
+
+  return <motion.article
+    ref={cardRef}
+    layout
+    className={`project-card bubble-card ${featured ? "project-featured" : ""}`}
+    initial={hidden}
+    animate={inView ? visible : hidden}
+    transition={{ duration: reduceMotion ? 0 : 0.85, delay: reduceMotion ? 0 : (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+  >
+    <div className="project-image"><img src={project.image} alt={project.title} /><span className="project-status">{project.status}</span><button type="button" className="project-open" onClick={() => onOpen(project)} aria-label={`View details for ${project.title}`}><ArrowUpRight /></button></div>
+    <div className="project-meta"><span>{project.category}</span><span>{project.location}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-bottom"><span>{project.size}</span><button type="button" onClick={() => onOpen(project)}>VIEW DETAILS <ArrowUpRight size={14} /></button></div>
+  </motion.article>;
+}
+
 function Projects() {
+  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState("All");
   const [selectedProject, setSelectedProject] = useState(null);
   const filters = ["All", "Residential Plots", "Commercial", "Industrial", "Agricultural"];
@@ -199,10 +272,7 @@ function Projects() {
     <div className="section-kicker"><span>02 / SELECTED OPPORTUNITIES</span><i /></div>
     <div className="section-heading-row"><Reveal><p className="eyebrow orange-text">A CLOSER LOOK AT THE LAND</p><h2>Possibility takes<br /><em>many forms.</em></h2></Reveal><Reveal delay={.1}><p className="section-intro">A preview of the kinds of opportunities AcreScout is built to help you discover. Project information shown here is illustrative until verified details are added.</p></Reveal></div>
     <div className="project-filters">{filters.map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "selected" : ""}>{f}</button>)}</div>
-    <motion.div layout className="project-grid">{shown.map((project, i) => <motion.article layout key={project.id} className={`project-card ${i === 0 && filter === "All" ? "project-featured" : ""}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .4 }}>
-      <div className="project-image"><img src={project.image} alt={project.title} /><span className="project-status">{project.status}</span><button type="button" className="project-open" onClick={() => setSelectedProject(project)} aria-label={`View details for ${project.title}`}><ArrowUpRight /></button></div>
-      <div className="project-meta"><span>{project.category}</span><span>{project.location}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-bottom"><span>{project.size}</span><button type="button" onClick={() => setSelectedProject(project)}>VIEW DETAILS <ArrowUpRight size={14} /></button></div>
-    </motion.article>)}</motion.div>
+    <motion.div layout className="project-grid">{shown.map((project, i) => <ProjectCard key={project.id} project={project} featured={i === 0 && filter === "All"} index={i} reduceMotion={reduceMotion} onOpen={setSelectedProject} />)}</motion.div>
     <p className="disclaimer">Project names, images, availability and descriptions are illustrative placeholders and must be replaced with verified company listings before publication.</p>
     {selectedProject && <ProjectDetailsModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
   </section>;
@@ -215,8 +285,8 @@ function WhyUs() {
     ["03", "A considered approach", "Opportunities explored with practical needs, intended use and long-term potential in mind."]
   ];
   return <section className="why-section">
-    <div className="why-image"><img src="https://images.stockcake.com/public/1/3/6/136d4b1d-eb65-444f-94da-b9261f9e3d02_large/sunset-city-sanctuary-stockcake.jpg" alt="Architectural concrete building detail" /><div className="why-image-label">THOUGHTFUL BY DESIGN / 2026</div></div>
-    <div className="why-content"><p className="eyebrow orange-text">03 / THE ACRE SCOUT DIFFERENCE</p><h2>Good decisions<br />begin with <em>clarity.</em></h2><div className="why-points">{points.map(([n, title, desc]) => <div className="why-point" key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={17} /></div>)}</div></div>
+    <Reveal className="why-image"><img src="https://images.stockcake.com/public/1/3/6/136d4b1d-eb65-444f-94da-b9261f9e3d02_large/sunset-city-sanctuary-stockcake.jpg" alt="Architectural concrete building detail" /><div className="why-image-label">THOUGHTFUL BY DESIGN / 2026</div></Reveal>
+    <div className="why-content"><Reveal><p className="eyebrow orange-text">03 / THE ACRE SCOUT DIFFERENCE</p><h2>Good decisions<br />begin with <em>clarity.</em></h2></Reveal><div className="why-points">{points.map(([n, title, desc], i) => <Reveal key={n} delay={i * 0.09}><div className="why-point"><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><ArrowUpRight size={17} /></div></Reveal>)}</div></div>
   </section>;
 }
 
@@ -239,17 +309,17 @@ function About() {
         <a className="text-link" href="#contact">START A CONVERSATION <ArrowUpRight size={16} /></a>
       </Reveal>
     </div>
-    <div className="about-image-wrap about-landscape">
+    <Reveal className="about-image-wrap about-landscape">
       <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85" alt="Aerial view of green land and fields" />
       <div className="about-image-secondary"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Contemporary property design" /></div>
       <div className="image-caption"><span>01</span><span>LAND. SPACE. POSSIBILITY.</span><span>ACRESCOUT / NASHIK</span></div>
-      <div className="image-stamp"><Compass size={23} /><span>ROOTED IN<br />LOCAL KNOWLEDGE</span></div>
-    </div>
-    <div className="about-approach">
+      <div className="image-stamp"><Compass size={23} /><span style={{ color: "white" }}>ROOTED IN<br />LOCAL KNOWLEDGE</span></div>
+    </Reveal>
+    <Reveal className="about-approach" delay={0.08}>
       <div className="about-approach-heading"><span className="eyebrow orange-text">A CLEARER WAY FORWARD</span><h3>From first conversation<br />to a considered <em>next step.</em></h3><p>Every search is different. Our approach helps you organise the questions and details that shape a property decision.</p></div>
       <ol className="approach-steps">{approach.map(([number, title, description]) => <li className="approach-step" key={number}><span className="approach-number">{number}</span><span className="approach-marker"></span><h4>{title}</h4><p>{description}</p></li>)}</ol>
       <p className="approach-note">Project information, documents, approvals, availability and pricing vary by opportunity. Confirm the details for each property before making a decision.</p>
-    </div>
+    </Reveal>
     <div className="leadership">
       <div className="leadership-intro"><div><span className="eyebrow orange-text">THE PEOPLE BEHIND THE VISION</span><h3>Leadership with<br /><em>local perspective.</em></h3></div><p>A close-knit team bringing together financial leadership and technology, with a shared focus on making land discovery clearer for customers.</p></div>
       <div className="company-structure">
@@ -265,6 +335,11 @@ function About() {
 }
 
 function Contact() {
+  const reduceMotion = useReducedMotion();
+  const contactRef = useRef(null);
+  const formRef = useRef(null);
+  const contactInView = useInView(contactRef, { once: false, amount: 0.14, margin: "-8% 0px -8% 0px" });
+  const formInView = useInView(formRef, { once: false, amount: 0.14, margin: "-8% 0px -8% 0px" });
   const [form, setForm] = useState({ name: "", phone: "", email: "", type: "Residential Plots", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -276,15 +351,23 @@ function Contact() {
     setError("");
 
     try {
-      const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
-      const response = await fetch(`${apiUrl}/enquiries`, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          access_key: "e93004da-8782-4fc4-a53e-6778196c089b",
+          subject: `New AcreScout enquiry from ${form.name}`,
+          from_name: "AcreScout Website",
+          name: form.name,
+          phone: form.phone,
+          email: form.email,
+          interested_in: form.type,
+          message: form.message
+        })
       });
       const result = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
+      if (!response.ok || result.success !== true) {
         throw new Error(result.message || "Unable to submit your enquiry");
       }
 
@@ -298,10 +381,10 @@ function Contact() {
   return <section className="section contact-section" id="contact">
     <div className="section-kicker"><span>05 / LET'S CONNECT</span><i /></div>
     <div className="contact-grid">
-      <div className="contact-copy"><p className="eyebrow orange-text">YOUR NEXT CHAPTER STARTS HERE</p><h2>Have land<br />on your <em>mind?</em></h2><p className="contact-lead">Tell us what you’re looking for. We’ll help you take the next step with a clear conversation.</p>
+      <motion.div ref={contactRef} className="bubble-reveal contact-copy" initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 72, scale: 0.82, filter: "blur(10px)" }} animate={contactInView ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : (reduceMotion ? { opacity: 1 } : { opacity: 0, y: 72, scale: 0.82, filter: "blur(10px)" })} transition={{ duration: reduceMotion ? 0 : 0.9, ease: [0.16, 1, 0.3, 1] }}><p className="eyebrow orange-text">YOUR NEXT CHAPTER STARTS HERE</p><h2>Have land<br />on your <em>mind?</em></h2><p className="contact-lead">Tell us what you’re looking for. We’ll help you take the next step with a clear conversation.</p>
         <div className="contact-details"><div><MapPin /><span><b>VISIT US</b>Nashik, Maharashtra, India</span></div><div><Phone /><span><b>CALL US</b>+91 93217 62582 <small>Contact details are subject to confirmation before launch.</small></span></div><div><Mail /><span><b>EMAIL</b>acrescoutnashik@gmail.com <small>Contact details are subject to confirmation before launch.</small></span></div></div>
-      </div>
-      <div className="contact-form-wrap">{submitted ? <div className="success-state"><CheckCircle2 size={42} /><h3>Thanks for reaching out.</h3><p>Your enquiry has been submitted successfully. Our team will contact you soon.</p><button className="button button-orange" onClick={() => { setSubmitted(false); setError(""); setForm({ name: "", phone: "", email: "", type: "Residential Plots", message: "" }); }}>SEND ANOTHER ENQUIRY</button></div> : <form onSubmit={submit} className="contact-form"><div className="form-heading"><span>ENQUIRY FORM</span><Sparkles size={17} /></div><label>Your name<input required minLength="2" maxLength="100" name="name" value={form.name} onChange={update} placeholder="Enter your full name" /></label><div className="form-two"><label>Phone number<input required minLength="7" maxLength="20" name="phone" value={form.phone} onChange={update} placeholder="+91" /></label><label>Email address<input type="email" maxLength="254" name="email" value={form.email} onChange={update} placeholder="you@example.com" /></label></div><label>I'm interested in<select name="type" value={form.type} onChange={update}><option>Residential Plots</option><option>NA Plots</option><option>Commercial</option><option>Industrial</option><option>Agricultural Land</option><option>Land Development</option><option>Other</option></select></label><label>Tell us a little more<textarea name="message" maxLength="1000" value={form.message} onChange={update} rows="3" placeholder="Share your requirements..." /></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-orange form-submit" type="submit" disabled={submitting}>{submitting ? "SUBMITTING..." : <>SUBMIT ENQUIRY <ArrowUpRight size={16} /></>}</button><p className="form-note">Your details are used only to respond to this enquiry.</p></form>}</div>
+      </motion.div>
+      <motion.div ref={formRef} className="bubble-reveal contact-form-wrap" initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 72, scale: 0.82, filter: "blur(10px)" }} animate={formInView ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : (reduceMotion ? { opacity: 1 } : { opacity: 0, y: 72, scale: 0.82, filter: "blur(10px)" })} transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 0.12, ease: [0.16, 1, 0.3, 1] }}>{submitted ? <div className="success-state"><CheckCircle2 size={42} /><h3>Thanks for reaching out.</h3><p>Your enquiry has been submitted successfully. Our team will contact you soon.</p><button className="button button-orange" onClick={() => { setSubmitted(false); setError(""); setForm({ name: "", phone: "", email: "", type: "Residential Plots", message: "" }); }}>SEND ANOTHER ENQUIRY</button></div> : <form onSubmit={submit} className="contact-form"><div className="form-heading"><span>ENQUIRY FORM</span><Sparkles size={17} /></div><label>Your name<input required minLength="2" maxLength="100" name="name" value={form.name} onChange={update} placeholder="Enter your full name" /></label><div className="form-two"><label>Phone number<input required minLength="7" maxLength="20" name="phone" value={form.phone} onChange={update} placeholder="+91" /></label><label>Email address<input required type="email" maxLength="254" name="email" value={form.email} onChange={update} placeholder="you@example.com" /></label></div><label>I'm interested in<select name="type" value={form.type} onChange={update}><option>Residential Plots</option><option>NA Plots</option><option>Commercial</option><option>Industrial</option><option>Agricultural Land</option><option>Land Development</option><option>Other</option></select></label><label>Tell us a little more<textarea name="message" maxLength="1000" value={form.message} onChange={update} rows="3" placeholder="Share your requirements..." /></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="button button-orange form-submit" type="submit" disabled={submitting}>{submitting ? "SUBMITTING..." : <>SUBMIT ENQUIRY <ArrowUpRight size={16} /></>}</button><p className="form-note">Your details are used only to respond to this enquiry.</p></form>}</motion.div>
     </div>
   </section>;
 }
